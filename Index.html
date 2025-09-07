@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mobile Number Info — Educational Demo (No Real Tracking)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>📱 Mobile Number Info — <span class="badge">Educational Demo</span></h1>
+      <p class="subtitle">This project <strong>does not track real devices</strong>. It only shows validation and mock results.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Try it out</h2>
+      <form id="lookupForm" class="form">
+        <div class="form-row">
+          <label for="country">Country</label>
+          <select id="country" name="country" required>
+            <option value="IN" selected>India (+91)</option>
+            <option value="US">United States (+1)</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="msisdn">Mobile Number</label>
+          <div class="input-group">
+            <span id="dialCode" class="prefix">+91</span>
+            <input id="msisdn" name="msisdn" inputmode="numeric" autocomplete="tel" placeholder="e.g., 9849123456" required />
+          </div>
+          <small class="hint">This uses <em>mock data</em>, not real tracking.</small>
+        </div>
+
+        <div class="form-row checkbox">
+          <input type="checkbox" id="consent" required />
+          <label for="consent">I understand this is a demo with mock data.</label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Lookup</button>
+          <button type="button" id="clear" class="btn">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="results" class="card hidden">
+      <h2>Result</h2>
+      <div class="grid">
+        <div class="stat"><div class="label">E.164</div><div class="value" id="resE164">—</div></div>
+        <div class="stat"><div class="label">Validity</div><div class="value" id="resValidity">—</div></div>
+        <div class="stat"><div class="label">Country</div><div class="value" id="resCountry">—</div></div>
+        <div class="stat"><div class="label">Mock Carrier</div><div class="value" id="resCarrier">—</div></div>
+        <div class="stat"><div class="label">Mock Region</div><div class="value" id="resRegion">—</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Built for learning. No real tracking. © 2025</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
